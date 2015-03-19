@@ -64,3 +64,47 @@ def OnUnload():
     SharpShark.RemoveEventHandler(ClientEvent.SongPlaying,  Action[SharkEvent](OnSongPlaying))
     SharpShark.RemoveEventHandler(ClientEvent.QueueUpdated,  Action[SharkEvent](OnSongPlaying))
 ```
+
+Chat Announcer
+=============
+This module announces a message to the broadcast chat every 30 seconds.
+
+```python
+def Announce(p_Timer):
+	ChatManager.SendChatMessage('Welcome to my awesome broadcast! I hope you enjoy your stay.')
+
+s_AnnouncementTimer = Timer.SetInterval(Action[Timer](Announce), 30000.0)
+s_AnnouncementTimer.Start()
+
+def OnUnload():
+    s_AnnouncementTimer.Cancel()
+```
+
+Suggestion Manager
+================
+This module automatically approves song suggestions that have gathered 3 or more upvotes.
+
+It should be noted that every upvote is actually a suggestion for the same song, meaning that the initial suggestion also counts as an upvote.
+
+```python
+from GS.Lib.Events import SharkEvent, SongSuggestionEvent
+from GS.Lib.Enums import ClientEvent
+
+def OnSuggestion(p_Event):
+    s_Event = Convert(p_Event, SongSuggestionEvent)
+    
+    s_Suggestion = SuggestionManager.Suggestions[s_Event.SongID]
+
+    s_Upvotes = (len(s_Suggestion.OtherSuggesters) + 1)
+
+    #print 'Song %s has %d upvotes' % (s_Suggestion.SongName, s_Upvotes)
+
+    if s_Upvotes >= 3:
+    	SuggestionManager.ApproveSuggestion(s_Suggestion)
+
+
+SharpShark.RegisterEventHandler(ClientEvent.SongSuggestion, Action[SharkEvent](OnSuggestion))
+
+def OnUnload():
+    SharpShark.RemoveEventHandler(ClientEvent.SongSuggestion, Action[SharkEvent](OnSuggestion))
+```
