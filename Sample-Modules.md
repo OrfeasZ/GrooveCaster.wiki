@@ -1,4 +1,4 @@
-Example Modules
+Sample Modules
 ==============
 
 Queue Size
