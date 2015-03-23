@@ -13,7 +13,7 @@ from GS.Lib.Events import ChatMessageEvent
 def OnQueueSize(p_Event, p_Data):
     s_SpecialGuest = BroadcastManager.GetGuestForUserID(p_Event.UserID)
 
-    if s_SpecialGuest == None:
+    if not BroadcastManager.CanUseCommands(s_SpecialGuest):
         ChatManager.SendChatMessage("Sorry %s, but you don't have permission to use this feature." % p_Event.UserName)
         return
 
