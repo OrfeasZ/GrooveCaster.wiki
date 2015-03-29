@@ -94,6 +94,7 @@ ChatManager.RegisterCommand('echo', ' <message>: Echoes a message back to the us
 #
 # In this instance, we're simply removing the echo command from 
 # the ChatManager, making it unavailable after the plugin has
+# been disabled (or unloaded).
 
 def OnUnload():
     ChatManager.RemoveCommand('echo')
